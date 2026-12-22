@@ -1,4 +1,13 @@
+// Demo mode: the form no longer emails the business. To send real messages
+// again, set SEND_EMAIL to true.
+const SEND_EMAIL = false;
+
 function sendMail() {
+    if (!SEND_EMAIL) {
+      alert("This contact form is a demo and doesn't send messages.");
+      return;
+    }
+
     let params = {
       name: document.getElementById("name").value,
       email: document.getElementById("email").value,
